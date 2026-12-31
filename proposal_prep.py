@@ -9,7 +9,7 @@
   참고.md       초안 쓸 때 먼저 볼 것: 문서 종류(입찰 제안서 / R&D 사업계획서 / 지원사업 사업계획서), 공고문에서 찾은
                 평가항목·배점, 제안서 작성 목차·분량, 제출 서류, 사업 기간 구간 발췌, 홈페이지 포트폴리오의 유사 실적 후보
 를 만들고 할 일 목록 out/proposal_todo.json을 쓴다. Claude가 PROPOSAL_GUIDE.md대로 각 폴더에 제안서초안.md를 쓰면
-proposal_build.py가 docx로 바꾸고, discord_post.py가 카드에, sheet_export.py가 드라이브 공고 폴더에 붙인다.
+proposal_build.py가 hwpx로 바꾸고, discord_post.py가 카드에, sheet_export.py가 드라이브 공고 폴더에 붙인다.
 재공고·정정공고(이미 적합으로 보낸 공고)와 사전규격의 본공고는 건너뛴다 — 처음 보낸 날 초안이 이미 나갔다.
 """
 from __future__ import annotations

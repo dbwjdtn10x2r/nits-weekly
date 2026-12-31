@@ -37,7 +37,7 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
 import ntis_collect as nc
-from discord_post import end_date, gather_docs, log, proposal_docx
+from discord_post import end_date, gather_docs, log, proposal_file
 from seen_state import same_title, title_key
 
 HEADERS = ["사업명", "등록일", "마감일", "만들것", "첨부파일", "공고내용", "제안서초안"]
@@ -317,8 +317,8 @@ def notice_text(it: dict, r: dict, got: list[tuple[dict, Path]], missed: list[di
 
 
 def upload_draft(drive, folder: str, it: dict, out: Path) -> str:
-    """proposal_build.py가 만든 제안서 초안 docx를 공고 폴더에 올린다 (다시 만들면 같은 파일 내용만 교체). 반환: 링크 또는 ''."""
-    p = proposal_docx(out, it["uid"])
+    """proposal_build.py가 만든 제안서 초안(hwpx)을 공고 폴더에 올린다 (다시 만들면 같은 파일 내용만 교체). 반환: 링크 또는 ''."""
+    p = proposal_file(out, it["uid"])
     if not p:
         return ""
     try:

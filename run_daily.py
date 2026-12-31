@@ -6,7 +6,7 @@
       (Claude: out/triage/part-*.md 를 읽고 판정 → out/verdicts.json)
   python run_daily.py apply      # verdicts.json 검사 → 소스별 results.json → 제안서 초안 재료. 초안 쓸 공고가 없으면 이어서 publish
       (Claude: 적합이 있으면 PROPOSAL_GUIDE.md대로 제안서초안.md 작성)
-  python run_daily.py publish    # 초안 docx → 요약 줄 → Discord → 엑셀 → 지역 검토 → 주간 파일 → seen 기록 → 커밋·푸시
+  python run_daily.py publish    # 초안 hwpx → 요약 줄 → Discord → 엑셀 → 지역 검토 → 주간 파일 → seen 기록 → 커밋·푸시
   python run_daily.py status     # 어디까지 했는지 · 결과 요약 다시 보기
   python run_daily.py server --to ../nits-data   # 수집 서버용: 수집만 하고 그 폴더에 내보낸다 (server/README.md)
 
@@ -829,7 +829,7 @@ def cmd_publish(run: Run, a) -> int:
     dry = ["--dry-run"] if run.dry else []
     live = [s for s in SOURCES if items[s.key]]   # 수집 1건 이상인 소스만 발송·기록
 
-    # 제안서 초안 docx — 초안이 빠졌으면 한 번은 멈춰서 알리고, 다시 부르면 초안 없이 진행한다 (발송을 막지 않는다)
+    # 제안서 초안 hwpx — 초안이 빠졌으면 한 번은 멈춰서 알리고, 다시 부르면 초안 없이 진행한다 (발송을 막지 않는다)
     todo_p = run.root / "proposal_todo.json"
     if read_json(todo_p) and not sending_started(run):
         run.call("proposal_build", run.py("proposal_build.py", "--todo", todo_p.as_posix()))
